@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#160910"/><stop offset=".55" stop-color="#50213e"/><stop offset="1" stop-color="#a05c68"/></linearGradient>
+    <radialGradient id="moon"><stop stop-color="#fff2c8"/><stop offset="1" stop-color="#d9b779"/></radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v400H0z"/>
+  <circle cx="430" cy="105" r="43" fill="#d9b779" opacity=".13"/>
+  <circle cx="430" cy="105" r="32" fill="url(#moon)"/>
+  <g fill="#ffe6b3">
+    <circle cx="50" cy="44" r="2"/><circle cx="108" cy="100" r="2"/><circle cx="170" cy="38" r="3"/><circle cx="230" cy="80" r="2"/><circle cx="298" cy="34" r="2"/><circle cx="355" cy="122" r="2"/><circle cx="515" cy="41" r="2"/><circle cx="570" cy="103" r="3"/><circle cx="608" cy="55" r="2"/><circle cx="72" cy="158" r="2"/><circle cx="260" cy="143" r="2"/><circle cx="530" cy="161" r="2"/>
+    <path d="m145 120 3 11 11 3-11 3-3 11-3-11-11-3 11-3zm190-70 2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/>
+  </g>
+  <path d="M0 260 105 189 202 258 311 185 432 268 529 202 640 264v136H0z" fill="#3a1c36"/>
+  <path d="M0 281q105-66 213-17t213-9 214-17v162H0z" fill="#241425"/>
+  <path d="M0 321q120-44 230-13t216-8 194-2v102H0z" fill="#160d19"/>
+</svg>

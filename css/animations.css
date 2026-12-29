@@ -1,0 +1,35 @@
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.09)}30%{transform:scale(1)}45%{transform:scale(1.06)}60%{transform:scale(1)}}
+@keyframes floatUp{0%{transform:translateY(20px);opacity:0}15%{opacity:.45}85%{opacity:.35}100%{transform:translateY(-110vh);opacity:0}}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.heart-button svg{animation:heartbeat 2.2s infinite}
+.heart-button:hover svg{animation-duration:1s}
+.floating{position:absolute;bottom:-30px;color:var(--rose);animation:floatUp linear infinite}
+.panel{animation:enter .45s ease both}
+.paper p,.paper li{animation:reveal .5s both;animation-delay:calc(var(--i,0)*100ms)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.floating{display:none}}
+
+@keyframes halo{0%,100%{transform:scale(.86);opacity:.35}50%{transform:scale(1.12);opacity:.7}}
+@keyframes heartOpen{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1.65);opacity:0}}
+@keyframes sparkOut{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.7);opacity:0}}
+@keyframes flapOpen{to{transform:rotateX(180deg)}}
+@keyframes sealFade{to{opacity:0;transform:scale(.7)}}
+@keyframes shimmer{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes waveDrift{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+@keyframes paperUnfold{from{opacity:0;transform:perspective(900px) rotateX(-8deg) translateY(15px)}to{opacity:1;transform:perspective(900px) rotateX(0) translateY(0)}}
+.heart-button:before,.heart-button:after{content:"";position:absolute;inset:9%;border:1px solid #f1b5c74d;border-radius:50%;pointer-events:none;animation:halo 3s ease-in-out infinite}
+.heart-button:after{inset:-2%;animation-delay:-1.5s;border-color:#d9b77938}
+.heart-button.opening svg{animation:heartOpen .65s ease-in both}
+.heart-button.opening:before,.heart-button.opening:after{animation:none;opacity:0}
+.heart-spark{position:absolute;left:50%;top:50%;color:var(--gold);font-size:18px;pointer-events:none;animation:sparkOut .55s ease-out both;animation-delay:var(--delay)}
+.envelope{overflow:visible;perspective:700px}
+.envelope:before{clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top center;backface-visibility:hidden;z-index:1}
+.envelope:after{content:"";position:absolute;inset:0;border-radius:9px;pointer-events:none;background:linear-gradient(35deg,transparent 49%,#b780634d 50%,transparent 51%),linear-gradient(-35deg,transparent 49%,#b780634d 50%,transparent 51%)}
+.seal{z-index:2}
+.envelope.opening:before{animation:flapOpen .7s ease-in-out both}
+.envelope.opening .seal{animation:sealFade .25s ease both}
+.paper{animation:paperUnfold .7s ease both}
+.beach .waves{position:absolute;left:-5%;bottom:16%;width:110%;height:31%;animation:waveDrift 5s ease-in-out infinite alternate}
+.beach .palms{position:absolute;bottom:0;left:0;width:27%;height:86%;color:#382135}
+.beach .sun{animation:shimmer 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.heart-button:before,.heart-button:after,.beach .waves,.beach .sun{animation:none!important}}

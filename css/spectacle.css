@@ -1,0 +1,80 @@
+/* Lumières et mouvements décoratifs de Love Experience */
+.atmosphere::before{
+  content:"";position:absolute;inset:-15%;
+  background:radial-gradient(ellipse at 18% 28%,#a5103840,transparent 34%),
+    radial-gradient(ellipse at 80% 68%,#b3647830,transparent 36%),
+    radial-gradient(ellipse at 55% 10%,#d9b77918,transparent 28%);
+  animation:auroraDrift 18s ease-in-out infinite alternate;
+}
+#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;transform:translate(var(--sky-x,0px),var(--sky-y,0px))}
+.sky-star{position:absolute;width:var(--size);height:var(--size);border-radius:50%;background:#ffe1aa;box-shadow:0 0 9px #f1b5c7;animation:twinkle var(--speed) ease-in-out var(--delay) infinite}
+.sky-star.cross{width:10px;height:10px;border-radius:0;background:none;box-shadow:none}
+.sky-star.cross::before,.sky-star.cross::after{content:"";position:absolute;inset:4px 0;background:#ffe5ba;box-shadow:0 0 8px #ffd0a0}
+.sky-star.cross::after{transform:rotate(90deg)}
+.shooting-star{position:absolute;width:100px;height:1px;background:linear-gradient(90deg,transparent,#ffe2ae);opacity:0;animation:shoot 11s ease-in var(--delay) infinite}
+.welcome h1{background:linear-gradient(110deg,#f8ebdd 15%,#f1b5c7 38%,#fff5d5 50%,#f1b5c7 62%,#f8ebdd 85%);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:titleShine 6s ease-in-out infinite}
+.welcome .eyebrow::before,.welcome .eyebrow::after{content:"✦";display:inline-block;margin:0 9px;color:var(--gold);animation:twinkle 2.5s ease-in-out infinite}
+.welcome .eyebrow::after{animation-delay:-1.2s}
+.heart-scene{position:relative;isolation:isolate;display:grid;place-items:center;width:min(100%,390px);min-height:clamp(190px,38vw,310px);margin:8px auto 0}
+.heart-scene .heart-button{z-index:2;margin:0}
+.scene-glow{position:absolute;inset:12%;z-index:-1;border-radius:50%;background:radial-gradient(circle,#ff426c55,#a5103822 44%,transparent 70%);filter:blur(9px);animation:glowPulse 2.2s ease-in-out infinite;pointer-events:none}
+.orbit{position:absolute;inset:14% 2%;border:1px solid #d9b77945;border-radius:50%;pointer-events:none;z-index:-1}
+.orbit-one{transform:rotate(-18deg);animation:orbitTilt 8s ease-in-out infinite}
+.orbit-two{inset:9% 7%;border-color:#f1b5c735;transform:rotate(20deg);animation:orbitTilt 8s ease-in-out -4s infinite reverse}
+.orbit::after{content:"";position:absolute;top:50%;left:0;width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 13px 3px #d9b77988}
+.orbit-two::after{left:auto;right:0;background:var(--rose)}
+.heart-scene .heart-button:hover{filter:drop-shadow(0 0 35px #ff477aaa)}
+.card,.invite{position:relative}
+.card::before{content:"";position:absolute;top:0;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,#f1b5c7,transparent);animation:glowPulse 4s ease-in-out infinite;pointer-events:none}
+.option{position:relative;overflow:hidden}
+.option::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#f1b5c725 50%,transparent 70%);transform:translateX(-110%);pointer-events:none}
+.option.selected::after{animation:optionSweep .65s ease-out both}
+.option.selected{box-shadow:0 0 22px #a5103838}
+.invite{overflow:hidden;animation:inviteReveal .8s cubic-bezier(.2,.8,.2,1) both}
+.beach::before{content:"";position:absolute;left:44%;width:12%;top:48%;height:44%;background:repeating-linear-gradient(0deg,#ffe3a96b 0 2px,transparent 2px 7px);filter:blur(2px);animation:glowPulse 3s ease-in-out infinite;z-index:1}
+.beach .palms{transform-origin:bottom left;animation:palmSway 6s ease-in-out infinite}
+.invite .primary{position:relative;overflow:hidden}
+.invite .primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff42 50%,transparent 65%);animation:buttonShine 4s ease-in-out infinite}
+@keyframes auroraDrift{from{transform:translate(-2%,-1%) rotate(-2deg)}to{transform:translate(3%,2%) rotate(3deg)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.75)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes shoot{0%,75%{opacity:0;transform:translate(0,0) rotate(-28deg)}78%{opacity:.85}88%,100%{opacity:0;transform:translate(-35vw,20vh) rotate(-28deg)}}
+@keyframes titleShine{0%,100%{background-position:100% 50%}50%{background-position:0 50%}}
+@keyframes glowPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes orbitTilt{0%,100%{transform:rotate(-18deg) scale(1)}50%{transform:rotate(8deg) scale(1.04)}}
+@keyframes optionSweep{to{transform:translateX(110%)}}
+@keyframes inviteReveal{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes palmSway{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}
+@keyframes buttonShine{0%,65%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+@media(max-width:540px){.heart-scene{width:min(100%,300px)}.orbit{inset:17% 1%}}
+@media(prefers-reduced-motion:reduce){
+  .atmosphere::before,.sky-star,.shooting-star,.orbit,.scene-glow,.welcome h1,.welcome .eyebrow::before,.welcome .eyebrow::after,.card::before,.option::after,.invite,.beach::before,.beach .palms,.invite .primary::after{animation:none!important}
+  .shooting-star{display:none}
+  #sky{transform:none}
+}
+.countdown{margin:20px auto;padding:16px;border:1px solid #b48b5266;border-radius:16px;background:#fff8ef;color:#482333}
+.countdown-label{font-family:var(--serif);font-size:19px;font-weight:700}
+.countdown-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.countdown-units[hidden]{display:none}
+.countdown-units div{display:grid;gap:3px;padding:9px 3px;border-radius:10px;background:#a5103810}
+.countdown-units strong{font-size:clamp(20px,5vw,32px);font-variant-numeric:tabular-nums;color:var(--red);line-height:1.2}
+.countdown-units span{font-size:11px}
+.countdown-summary{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.heart-cards{margin:18px auto 0}
+.heart-cards .secondary{color:#64223c;border-color:#a5103877}
+.memory-card{margin:14px auto;padding:20px;border:1px solid #d9b779;border-radius:18px;background:linear-gradient(145deg,#fff9ef,#f5d6dc);color:#482333}
+.memory-card.turn{animation:memoryTurn .5s ease both}
+.memory-heart{font-size:28px;color:var(--red);text-shadow:0 0 15px #c5335877}
+.memory-text{font-family:var(--serif);font-size:clamp(18px,3vw,24px);margin:8px 0}
+.memory-count{font-size:12px;color:#785421}
+.memory-controls{display:flex;justify-content:center;gap:10px}
+.memory-controls button:disabled{opacity:.4;cursor:default}
+@keyframes memoryTurn{from{opacity:0;transform:perspective(800px) rotateY(-15deg) translateY(8px)}to{opacity:1;transform:perspective(800px) rotateY(0) translateY(0)}}
+@media(prefers-reduced-motion:reduce){.memory-card.turn{animation:none}}
+.album-entry,.calendar-entry{margin-top:14px}
+#calendar-status:empty{display:none}
+#album-dialog{width:min(660px,calc(100% - 28px));max-height:90vh;overflow:auto;border:1px solid var(--gold);border-radius:22px;background:var(--cream);color:#38202b;padding:clamp(18px,4vw,32px);box-shadow:0 24px 80px #0007;text-align:center}
+#album-dialog::backdrop{background:#160910bb;backdrop-filter:blur(5px)}
+#album-dialog .eyebrow{color:#785421}
+#album-image{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;border:1px solid var(--gold);background:#38202b;touch-action:pan-y}
+.album-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.album-controls button:disabled{opacity:.4;cursor:default}
